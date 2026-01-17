@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Student Register - IT College</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+    <header id="header"></header>
+
+    <main class="container">
+        <h2>Student Registration</h2>
+        <form id="registerForm">
+            <div class="form-group">
+                <label for="studentID">Student ID</label>
+                <input type="text" id="studentID" required />
+            </div>
+            <div class="form-group">
+                <label for="studentEnName">English Name</label>
+                <input type="text" id="studentEnName" required />
+            </div>
+            <div class="form-group">
+                <label for="studentArbName">Arabic Name</label>
+                <input type="text" id="studentArbName" required />
+            </div>
+            <div class="form-group">
+                <label for="studentEmail">Email</label>
+                <input type="email" id="studentEmail" required />
+            </div>
+            <div class="form-group">
+                <label for="studentPassword">Password</label>
+                <input type="password" id="studentPassword" required minlength="6" />
+            </div>
+            <div class="form-group">
+                <label for="studentPhone">Phone</label>
+                <input type="tel" id="studentPhone" required />
+            </div>
+            <div class="form-group">
+                <label for="studentGender">Gender</label>
+                <select id="studentGender" required>
+                    <option value="">-- Select --</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="studentBoD">Birth Date</label>
+                <input type="date" id="studentBoD" required />
+            </div>
+            <div class="form-group">
+                <label for="studentDept">Department</label>
+                <input type="text" id="studentDept" required />
+            </div>
+            <button type="submit" class="btn primary">Register</button>
+        </form>
+
+        <div class="action-section">
+            <h3>Retrieve or Delete Student</h3>
+            <div class="form-group">
+                <input type="text" id="searchID" placeholder="Enter Student ID" />
+                <button onclick="showStudent()" class="btn secondary">Show</button>
+                <button onclick="deleteStudent()" class="btn danger">Delete</button>
+            </div>
+            <div id="studentInfo"></div>
+        </div>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script src="js/register.js"></script>
+    <script>
+        loadHeader();
+        loadFooter();
+    </script>
+</body>
+</html>

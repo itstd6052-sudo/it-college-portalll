@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Profile - IT College</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+    <header id="header"></header>
+
+    <main class="container">
+        <h2>Student Profile</h2>
+        <div id="profileContent">
+        </div>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script>
+        loadHeader();
+        loadFooter();
+
+        const user = JSON.parse(localStorage.getItem('currentUser'));
+        if (!user) {
+            window.location = 'login.html';
+        } else {
+            document.getElementById('profileContent').innerHTML = `
+                <div class="profile-card">
+                    <img src="images/default-avatar.png" alt="Avatar" class="avatar">
+                    <h3>${user.studentEnName} (${user.studentArbName})</h3>
+                    <p><strong>ID:</strong> ${user.studentID}</p>
+                    <p><strong>Department:</strong> ${user.studentDept}</p>
+                    <p><strong>Email:</strong> ${user.studentEmail}</p>
+                    <p><strong>Phone:</strong> ${user.studentPhone}</p>
+                    <p><strong>Gender:</strong> ${user.studentGender}</p>
+                    <p><strong>Birth Date:</strong> ${user.studentBoD}</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Courses - IT College</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header id="header"></header>
+
+    <main class="container">
+        <h2 id="pageTitle">Courses</h2>
+        
+        <div id="addCourseForm" class="form-card">
+            <h3>Add New Course</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="courseID">Course ID</label>
+                    <input type="text" id="courseID" required />
+                </div>
+                <div class="form-group">
+                    <label for="courseEnName">English Name</label>
+                    <input type="text" id="courseEnName" required />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="courseArbName">Arabic Name</label>
+                    <input type="text" id="courseArbName" required />
+                </div>
+                <div class="form-group">
+                    <label for="courseCredit">Credit Hours</label>
+                    <input type="number" id="courseCredit" min="1" max="6" required />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="courseStatus">Status</label>
+                    <select id="courseStatus" required>
+                        <option value="">-- Select --</option>
+                        <option value="Active">Active</option>
+                        <option value="Inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="isCore">Core Course?</label>
+                    <select id="isCore" required>
+                        <option value="true">Yes</option>
+                        <option value="false">No</option>
+                    </select>
+                </div>
+            </div>
+            <button type="button" class="btn primary" id="addCourseBtn">Add Course</button>
+        </div>
+
+        <h3 id="coursesListTitle">Courses List</h3>
+        <div id="coursesContainer" class="card-grid">
+        </div>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script src="js/courses.js"></script>
+</body>
+</html>

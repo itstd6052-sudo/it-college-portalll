@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Teachers - IT College</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <header id="header"></header>
+
+    <main class="container">
+        <h2 id="pageTitle">Teachers</h2>
+        
+        <!-- Form to Add Teacher -->
+        <div id="addTeacherForm" class="form-card">
+            <h3>Add New Teacher</h3>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="teacherID">Teacher ID</label>
+                    <input type="text" id="teacherID" required />
+                </div>
+                <div class="form-group">
+                    <label for="teacherPrefix">Prefix</label>
+                    <input type="text" id="teacherPrefix" placeholder="e.g., Dr." />
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="teacherEnName">English Name</label>
+                    <input type="text" id="teacherEnName" required />
+                </div>
+                <div class="form-group">
+                    <label for="teacherArbName">Arabic Name</label>
+                    <input type="text" id="teacherArbName" required />
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="teacherDegree">Academic Degree</label>
+                <select id="teacherDegree" required>
+                    <option value="">-- Select --</option>
+                    <option value="Lecturer">Lecturer</option>
+                    <option value="Assistant Professor">Assistant Professor</option>
+                    <option value="Associate Professor">Associate Professor</option>
+                    <option value="Professor">Professor</option>
+                </select>
+            </div>
+            <button type="button" class="btn primary" id="addTeacherBtn">Add Teacher</button>
+        </div>
+
+        <!-- Teachers List -->
+        <h3 id="teachersListTitle">Teachers List</h3>
+        <div id="teachersContainer" class="card-grid">
+            <!-- Will be filled by JavaScript -->
+        </div>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script src="js/teachers.js"></script>
+</body>
+</html>

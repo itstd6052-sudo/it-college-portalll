@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Departments - IT College</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/theme.css" />
+</head>
+<body>
+    <header id="header"></header>
+
+    <main class="container">
+        <h2>Departments</h2>
+        <div id="departmentsContainer" class="card-grid">
+        </div>
+    </main>
+
+    <footer id="footer"></footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/theme-toggle.js"></script>
+    <script>
+        loadHeader();
+        loadFooter();
+
+        function initDepartments() {
+            if (!localStorage.getItem('departments')) {
+                const depts = [
+                    {
+                        id: 'cs',
+                        name: 'Computer Science',
+                        studentCount: 120,
+                        headEn: 'Dr. Ali Mahmoud',
+                        headAr: 'د. علي محمود',
+                        credits: 132
+                    },
+                    {
+                        id: 'is',
+                        name: 'Information Systems',
+                        studentCount: 95,
+                        headEn: 'Dr. Sara Khalid',
+                        headAr: 'د. سارة خالد',
+                        credits: 128
+                    }
+                ];
+                localStorage.setItem('departments', JSON.stringify(depts));
+            }
+        }
+
+        function loadDepartments() {
+            initDepartments();
+            const container = document.getElementById('departmentsContainer');
+            const depts = JSON.parse(localStorage.getItem('departments')) || [];
+
+            container.innerHTML = '';
+            depts.forEach(dept => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+                    <div class="card-header">${dept.name}</div>
+                    <div class="card-body">
+                        <p><strong>Students:</strong> ${dept.studentCount}</p>
+                        <p><strong>Head:</strong> ${dept.headEn}</p>
+                    </div>
+                    <div class="card-footer">
+                        <span>Dept ID: ${dept.id}</span>
+                        <div class="context-menu-trigger" onclick="openDeptMenu(event, '${dept.id}')">⋯</div>
+                        <ul class="context-menu" id="dept-menu-${dept.id}">
+                            <li onclick="editDepartment('${dept.id}')">Edit</li>
+                            <li onclick="window.location='teachers.html?dept=${dept.id}'">Teachers</li>
+                            <li onclick="window.location='courses.html?dept=${dept.id}'">Courses</li>
+                        </ul>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+
+            document.addEventListener('click', () => {
+                document.querySelectorAll('.context-menu').forEach(m => m.style.display = 'none');
+            });
+        }
+
+        function openDeptMenu(event, id) {
+            event.stopPropagation();
+            document.querySelectorAll('.context-menu').forEach(m => m.style.display = 'none');
+            document.getElementById(`dept-menu-${id}`).style.display = 'block';
+        }
+
+        function editDepartment(id) {
+            alert(`Edit department: ${id}\n(This can be expanded to a form later)`);
+        }
+
+        loadDepartments();
+    </script>
+</body>
+</html>
